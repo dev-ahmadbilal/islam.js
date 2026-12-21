@@ -195,4 +195,18 @@ describe('Hadith Class', () => {
 
     await expect(hadith.getBooksInfo()).rejects.toThrow('Network error');
   });
+
+  test('should throw without calling fetch when language is unavailable for book', async () => {
+    const fetchSpy = jest.spyOn(global, 'fetch');
+    await expect(
+      hadith.getHadith(HadithBook.AbuDawud, 1, 'unsupported-lang' as any),
+    ).rejects.toThrow(/not available/i);
+    await expect(
+      hadith.getEdition(HadithBook.AbuDawud, 'unsupported-lang' as any),
+    ).rejects.toThrow(/not available/i);
+    await expect(
+      hadith.getSection(HadithBook.AbuDawud, 1, 'unsupported-lang' as any),
+    ).rejects.toThrow(/not available/i);
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
 });

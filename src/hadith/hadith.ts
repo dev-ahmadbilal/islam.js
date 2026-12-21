@@ -49,6 +49,9 @@ export class Hadith {
    */
   public async getEdition(book: HadithBook, lang?: HadithLangEnum): Promise<HadithEdition> {
     const slug = this.getEditionSlug(book, lang);
+    if (!slug) {
+      throw new Error(`Language ${lang ?? HadithLangEnum.English} is not available for ${book}`);
+    }
     const url = `${this.baseUrl}/editions/${slug}.json`;
     const resp = (await this.fetchData(url)) as HadithEditionApiResponse;
     return HadithMappers.mapHadithEditionResponse(resp);
@@ -63,6 +66,9 @@ export class Hadith {
    */
   public async getHadith(book: HadithBook, hadithNo: number, lang?: HadithLangEnum): Promise<HadithObject> {
     const slug = this.getEditionSlug(book, lang);
+    if (!slug) {
+      throw new Error(`Language ${lang ?? HadithLangEnum.English} is not available for ${book}`);
+    }
     const url = `${this.baseUrl}/editions/${slug}/${hadithNo}.json`;
     const resp = (await this.fetchData(url)) as HadithApiResponse;
     return HadithMappers.mapHadithResponse(resp);
@@ -77,6 +83,9 @@ export class Hadith {
    */
   public async getSection(book: HadithBook, sectionNo: number, lang?: HadithLangEnum): Promise<HadithBySection> {
     const slug = this.getEditionSlug(book, lang);
+    if (!slug) {
+      throw new Error(`Language ${lang ?? HadithLangEnum.English} is not available for ${book}`);
+    }
     const url = `${this.baseUrl}/editions/${slug}/sections/${sectionNo}.json`;
     const resp = (await this.fetchData(url)) as HadithApiResponse;
     return HadithMappers.mapHadithSectionResponse(resp, sectionNo);
